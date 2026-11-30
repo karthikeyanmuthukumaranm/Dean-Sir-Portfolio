@@ -70,25 +70,28 @@ export function Navbar() {
           : "border-b border-slate-200/60 bg-white/95 backdrop-blur-xs dark:border-slate-800/70 dark:bg-[#060f1e]/95"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[74px] max-w-[1400px] items-center justify-between gap-2 px-4 sm:h-20 sm:px-5 min-[1380px]:gap-4 min-[1380px]:px-8">
         <Link
           href="/"
-          className="group flex items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e3a8a]"
+          className="group flex shrink-0 items-center gap-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e3a8a] min-[1380px]:gap-3.5"
         >
-          <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#0b1e3d] to-[#1e3a8a] text-xs font-bold tracking-wider text-white shadow-sm transition-transform duration-300 group-hover:scale-105 dark:from-sky-500 dark:to-blue-700">
+          <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#07152c] via-[#0b1e3d] to-[#1d4ed8] font-serif-academic text-base font-extrabold tracking-wider text-white shadow-md ring-2 ring-amber-400/55 transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12 sm:text-lg dark:from-sky-500 dark:to-blue-700 dark:ring-sky-400/50">
             KS
           </div>
-          <div className="flex flex-col leading-none">
-            <span className="font-serif-academic text-base font-bold tracking-tight text-[#0b1e3d] transition-colors group-hover:text-[#1e3a8a] sm:text-lg dark:text-white dark:group-hover:text-sky-300">
+          <div className="flex flex-col leading-tight">
+            <span className="whitespace-nowrap font-serif-academic text-lg font-extrabold tracking-tight text-[#0b1e3d] transition-colors group-hover:text-[#1e3a8a] sm:text-[20px] min-[1380px]:text-[22px] dark:text-white dark:group-hover:text-sky-300">
               Dr. K. Seetharaman
             </span>
-            <span className="mt-1 hidden text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500 sm:block dark:text-slate-400">
+            <span className="mt-0.5 hidden whitespace-nowrap text-[10.5px] font-bold uppercase tracking-[0.09em] text-[#1e40af] sm:block min-[1380px]:text-[11px] min-[1380px]:tracking-[0.11em] dark:text-sky-400">
               Prof. &amp; Dean · Takshashila University
             </span>
           </div>
         </Link>
 
-        <nav aria-label="Primary Navigation" className="hidden xl:flex xl:items-center xl:gap-0.5">
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden xl:flex xl:items-center xl:gap-0.5 min-[1380px]:gap-1"
+        >
           {navItems.map((item) => {
             const id = item.href.replace("/#", "");
             const isActive = activeId === id;
@@ -97,17 +100,17 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={targetHref}
-                className={`relative rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition-colors whitespace-nowrap ${
+                className={`relative whitespace-nowrap rounded-xl px-2 py-2 text-[13.5px] font-bold tracking-tight transition-all min-[1380px]:px-2.5 min-[1380px]:text-[14.5px] ${
                   isActive
                     ? "text-white dark:text-white"
-                    : "text-slate-600 hover:bg-slate-100/80 hover:text-[#0b1e3d] dark:text-slate-300 dark:hover:bg-slate-800/60 dark:hover:text-white"
+                    : "text-slate-700 hover:bg-blue-50/90 hover:text-[#0b1e3d] dark:text-slate-200 dark:hover:bg-slate-800/70 dark:hover:text-white"
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-pill"
                     transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                    className="absolute inset-0 -z-10 rounded-lg bg-gradient-to-r from-[#0b1e3d] to-[#1e3a8a] shadow-xs dark:from-sky-600 dark:to-blue-600"
+                    className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-[#0b1e3d] to-[#1d4ed8] shadow-sm dark:from-sky-600 dark:to-blue-600"
                   />
                 )}
                 {item.label}
@@ -155,10 +158,10 @@ export function Navbar() {
                     key={item.href}
                     href={targetHref}
                     onClick={() => setMobileOpen(false)}
-                    className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                    className={`rounded-lg px-3.5 py-2.5 text-sm font-bold transition-colors ${
                       isActive
                         ? "bg-[#0b1e3d] text-white dark:bg-sky-600"
-                        : "text-slate-600 hover:bg-slate-100 hover:text-[#0b1e3d] dark:text-slate-300 dark:hover:bg-slate-800"
+                        : "text-slate-700 hover:bg-blue-50 hover:text-[#0b1e3d] dark:text-slate-200 dark:hover:bg-slate-800"
                     }`}
                   >
                     {item.label}

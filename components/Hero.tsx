@@ -199,7 +199,7 @@ export function Hero() {
             transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="order-1 lg:order-2 lg:col-span-5"
           >
-            <div className="relative mx-auto max-w-[330px]">
+            <div className="relative mx-auto max-w-[375px] sm:max-w-[405px]">
               {!prefersReducedMotion && (
                 <motion.svg
                   aria-hidden="true"

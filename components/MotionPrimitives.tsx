@@ -352,7 +352,7 @@ export function SectionHeader({ number, eyebrow, title, description }: SectionHe
     <FadeIn className="mb-10 sm:mb-12">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-blue-200/90 bg-[#edf3fc] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#1e3a8a] dark:border-sky-800/70 dark:bg-sky-950/50 dark:text-sky-300">
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-blue-200/90 bg-[#edf3fc] px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-[#1e3a8a] dark:border-sky-800/70 dark:bg-sky-950/50 dark:text-sky-300">
             {number ? (
               <span className="font-mono-academic text-[#0b1e3d] dark:text-sky-200">
                 {number}

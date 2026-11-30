@@ -178,8 +178,8 @@ export function CommandSearch() {
         className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-600 transition-colors hover:border-[#0b1e3d]/30 hover:text-[#0b1e3d] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e3a8a] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-sky-400/50 dark:hover:text-white"
       >
         <Search className="h-3.5 w-3.5" />
-        <span className="hidden sm:inline">Search</span>
-        <kbd className="hidden rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono-academic text-[10px] text-slate-400 md:inline dark:border-slate-700 dark:bg-slate-800">
+        <span className="hidden sm:inline xl:hidden min-[1380px]:inline">Search</span>
+        <kbd className="hidden rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono-academic text-[10px] text-slate-400 md:inline xl:hidden min-[1380px]:inline dark:border-slate-700 dark:bg-slate-800">
           ⌘K
         </kbd>
       </button>
