@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    font-family: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-serif-academic {
+  font-family: "Source Serif 4 Variable", "Source Serif 4", Georgia, Cambria, "Times New Roman", serif;
+}
+
+.font-mono-academic {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Creative subtle light-blue academic mesh gradient */
+.bg-hero-academic {
+  background:
+    radial-gradient(ellipse 70% 55% at 85% 15%, rgba(59, 130, 246, 0.11), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 10% 85%, rgba(14, 165, 233, 0.08), transparent 60%),
+    linear-gradient(180deg, #f5f9ff 0%, #ffffff 100%);
+}
+
+.dark .bg-hero-academic {
+  background:
+    radial-gradient(ellipse 70% 55% at 85% 15%, rgba(56, 189, 248, 0.13), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 10% 85%, rgba(30, 64, 175, 0.18), transparent 60%),
+    linear-gradient(180deg, #060f1e 0%, #08152b 100%);
+}
+
+.bg-section-tint {
+  background:
+    radial-gradient(circle at 12% 20%, rgba(219, 234, 254, 0.45), transparent 45%),
+    linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+}
+
+.dark .bg-section-tint {
+  background:
+    radial-gradient(circle at 12% 20%, rgba(14, 165, 233, 0.06), transparent 45%),
+    linear-gradient(180deg, #081428 0%, #060f1e 100%);
+}
+
+/* Subtle metallic shimmer for patent banner */
+@keyframes borderShimmer {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.animate-shimmer-soft {
+  animation: borderShimmer 4s ease-in-out infinite;
+}
+
+/* Smooth continuous horizontal scroll for Experience Ledger (pauses cleanly on hover) */
+@keyframes experienceHorizontalScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.experience-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: experienceHorizontalScroll 26s linear infinite;
+}
+
+.experience-marquee-wrapper:hover .experience-marquee-track,
+.experience-marquee-wrapper:focus-within .experience-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-marquee-track {
+    animation: none;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(11, 30, 61, 0.22);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+}
